@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pouya Iranmanesh | University of Utah</title>
+<style>
+* {box-sizing:border-box}
+html {color-scheme:light dark;background:light-dark(#faf9f5,#18201e);color:light-dark(#222b28,#e5ebe7)}
+html[data-theme="light"] {color-scheme:light}
+html[data-theme="dark"] {color-scheme:dark}
+body {max-width:930px;margin:auto;padding:0 clamp(20px,5vw,58px);font:17px/1.65 "Source Sans 3",Arial,sans-serif}
+nav,footer {display:flex;align-items:center;gap:24px;border-bottom:1px solid #bcc3bc;padding:20px 0}
+nav {flex-wrap:wrap}
+nav select {margin-left:auto;font:inherit;font-size:14px;padding:6px;border:1px solid #86978d;border-radius:5px}
+a {color:light-dark(#25503c,#a9d8bf);text-underline-offset:4px}
+header {padding:60px 0 36px}
+h1,h2,h3 {font-family:"Crimson Text",Georgia,serif;font-weight:normal;line-height:1.13}
+h1 {font-size:clamp(44px,8vw,78px);margin:8px 0 24px;letter-spacing:-.045em}
+h2 {font-size:32px;margin:0 0 18px}
+h3 {font-size:24px;margin:18px 0 6px}
+p {max-width:68ch;margin:7px 0 14px}
+.affiliation,time {color:light-dark(#526357,#b4c6ba);font-size:15px}
+section,footer {border-top:1px solid #bcc3bc;padding:28px 0}
+footer {font-size:15px;border-bottom:0;flex-wrap:wrap}
+@media(max-width:480px){nav{gap:14px}header{padding-top:36px}}
+</style>
+<nav aria-label="Main navigation">
+<a href="#research">Research</a><a href="#education">Education</a><a href="cv.pdf">CV</a>
+<select aria-label="Color theme" id="theme" hidden>
+  <option value="system">Auto theme</option>
+  <option value="light">Light theme</option>
+  <option value="dark">Dark theme</option>
+</select>
+</nav>
+<script>
+const theme = document.getElementById('theme');
+try {
+  const saved = localStorage.getItem('color-theme');
+  if (saved === 'light' || saved === 'dark') theme.value = saved;
+} catch {}
+document.documentElement.dataset.theme = theme.value;
+theme.hidden = false;
+theme.addEventListener('change', () => {
+  document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem('color-theme', theme.value); } catch {}
+});
+</script>
+<main>
+<header>
+<!-- To add a headshot, place portrait.jpg beside this file and insert <img src="portrait.jpg" alt="Pouya Iranmanesh" width="160"> here. -->
+<div class="affiliation">PhD student · University of Utah</div>
+<h1>Pouya Iranmanesh</h1>
+<p>I work on detection, tracking, and segmentation in computer vision. I’m especially interested in how these methods can help us study medical images, from chest X-rays to microscopy sequences.</p>
+<p>I joined the University of Utah in Fall 2026, where I work with Dr. Gianfranco Doretto. Before moving to Utah, I worked with him at West Virginia University.</p>
+</header>
+<section id="research"><h2>Research</h2>
+<p>I’ve been conducting doctoral research with Dr. Gianfranco Doretto at the University of Utah since Fall 2026.</p>
+<h3>Clinical measurements and complications during ECMO</h3><time datetime="2026-11">November 2026</time>
+<p>I study patient records from extracorporeal membrane oxygenation (ECMO) runs, looking at how clinical measurements change during support and when complications occur.</p>
+<h3>Tracing vein paths in images</h3><time datetime="2026-06">June 2026</time>
+<p>This project focused on following the course of a vein through an image.</p>
+<h3>Tracking individual cells</h3><time datetime="2025-12">December 2025</time>
+<p>At West Virginia University’s Computer Vision Lab, I worked on a system that follows individual cells through microscopy image sequences. I evaluated its predictions and debugged the tracking model.</p>
+<h3>Detecting COVID-19 in chest X-rays</h3>
+<p>For my biomedical engineering degree, I compared eight convolutional neural networks on chest X-rays. I evaluated how often each model detected COVID-19 cases and how often it correctly identified images from the negative class.</p>
+</section>
+<!-- Add a Publications section here when you have a paper to list. -->
+<section id="education"><h2>Education</h2>
+<h3>University of Utah</h3><p>PhD Student, Computer Science · <time>Fall 2026–present</time></p>
+<h3>West Virginia University</h3><p>PhD Student, Computer Science · <time>Spring 2025–Spring 2026</time></p>
+<h3>University of Science and Research, Tehran</h3><p>BS in Biomedical Engineering · <time>2017–2021</time></p>
+</section></main>
+<footer><a href="mailto:p.iranmanesh@utah.edu">p.iranmanesh@utah.edu</a><a href="https://github.com/PouyaIranmanesh">GitHub</a><a href="cv.pdf">Curriculum vitae (PDF)</a></footer>
+</html>
