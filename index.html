@@ -26,6 +26,25 @@ p {max-width:68ch;margin:7px 0 14px}
 section,footer {border-top:1px solid #bcc3bc;padding:28px 0}
 footer {font-size:15px;border-bottom:0;flex-wrap:wrap}
 @media(max-width:480px){nav{gap:14px}header{padding-top:36px}}
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.profile-links a {
+  padding: 6px 16px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.profile-links a:hover,
+.profile-links a:focus-visible {
+  background: light-dark(#e6eee8, #2b3c32);
+}
 </style>
 <nav aria-label="Main navigation">
 <a href="#research">Research</a><a href="#education">Education</a><a href="cv.pdf">CV</a>
@@ -54,6 +73,10 @@ theme.addEventListener('change', () => {
 <h1>Pouya Iranmanesh</h1>
 <p>I’m a PhD student in Computer Science at the University of Utah, where I work with Dr. Gianfranco Doretto. I joined Utah in Fall 2026 after working with him at West Virginia University.</p>
 <p>My work in computer vision has focused on detection, tracking, and segmentation in medical images. I’d like to explore how world models can use a patient’s past observations to predict how their condition might change over time.</p>
+<div class="profile-links">
+  <a href="https://github.com/PouyaIranmanesh">GitHub</a>
+  <a href="https://www.linkedin.com/in/pouya-iranmanesh-931021188/">LinkedIn</a>
+</div>
 </header>
 <section id="research"><h2>Research</h2>
 <p>I’ve been conducting research with Dr. Gianfranco Doretto at the University of Utah since Fall 2026.</p>
